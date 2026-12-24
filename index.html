@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RizRais Auto & Advisory — Car Sourcing & Auto Loan Support</title>
+    <title>RizRais Auto &amp; Advisory — Car Sourcing &amp; Auto Loan Support</title>
     <meta name="theme-color" content="#0F223D">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +37,11 @@
             width: auto;
             object-fit: contain;
         }
+        .brand-logo-sm {
+            max-height: 32px;
+            width: auto;
+            object-fit: contain;
+        }
         .tab-btn-active {
             background-color: #0F223D;
             color: #FFFFFF;
@@ -57,12 +62,11 @@
         .car-watermark-svg {
             width: min(92vw, 760px);
             height: auto;
-            opacity: 0.04;
+            opacity: 0.08;
             transform: rotate(-8deg);
             user-select: none;
         }
         header,
-        #firebaseNotice,
         main,
         footer {
             position: relative;
@@ -83,36 +87,77 @@
         </svg>
     </div>
 
-    <!-- Top Header -->
-    <header class="bg-white/95 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-40">
-                    কোডের উপরের <code>firebaseConfig</code> অংশে আপনার আসল Firebase তথ্য বসালে লাইভ ডাটাবেস ও ইমেইল/পাসওয়ার্ড লগইন সক্রিয় হবে। অ্যাডমিন ইমেইল ও পাসওয়ার্ড কোডে লেখা থাকে না—এগুলো Firebase Console &rarr; Authentication-এ তৈরি করুন। WhatsApp লিড যাচ্ছে <strong>01604381691</strong>-এ।
-                </p>
+    <!-- Always-Visible Brand Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <a href="#top" onclick="resetToPublic('customer'); return false;" class="flex items-center gap-3 min-w-0">
+                <img
+                    id="brandLogoImg"
+                    src="./logo.jpg"
+                    data-fallback="0"
+                    alt="RizRais Auto & Advisory Logo"
+                    class="brand-logo-img rounded-lg shrink-0"
+                    onerror="handleLogoError(this, 'brandLogoFallback')"
+                >
+                <div id="brandLogoFallback" class="hidden w-11 h-11 rounded-xl bg-navy text-white items-center justify-center shrink-0" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="32" cy="32" r="27" stroke="#FFFFFF" stroke-width="3.5"/>
+                        <path d="M16 39L21 28C22 26 24 25 26 25H40C42 25 44 26 45 28L49 34L50 40H45C44 37 42 35 39 35C36 35 34 37 33 40H26C25 37 23 35 20 35C18 35 17 37 16 39Z" fill="#FFFFFF"/>
+                        <path d="M14 46C28 50 41 48 53 33L55 39L59 27L47 30L50 33C40 44 28 46 15 43L14 46Z" fill="#CC0000"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <div class="text-base sm:text-lg font-extrabold text-navy leading-tight truncate">RizRais Auto &amp; Advisory</div>
+                    <div class="text-[11px] sm:text-xs font-medium text-slateMuted truncate" data-i18n="brandSubtitle">Car Sourcing &amp; Auto Loan Support</div>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 shrink-0">
+                <button id="langBnBtn" type="button" onclick="setLanguage('bn')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-navy text-white transition">বাংলা</button>
+                <button id="langEnBtn" type="button" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slateMuted hover:text-navy transition">EN</button>
             </div>
         </div>
-    </div>
+    </header>
 
-    <!-- Main Container -->
-    <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+    <!-- Main Content -->
+    <main id="top" class="max-w-5xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
         <!-- Public 3-Tab Zero-Visibility Intake -->
         <section id="publicSection" class="space-y-5">
-            <div class="bg-navy text-white rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div class="space-y-1">
-                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider bg-white/10 px-2.5 py-1 rounded-full">
-                        <i data-lucide="lock" class="w-3.5 h-3.5 text-red-300"></i>
+            <!-- Prominent Motto Card right ABOVE the form -->
+            <div class="bg-gradient-to-br from-navy via-[#142D52] to-[#0B192E] text-white rounded-2xl p-5 sm:p-6 shadow-md border border-navy/20 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/10 text-red-200 px-3 py-1 rounded-full">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-red-400"></i>
                         <span data-i18n="zeroVisBadge">Zero-Visibility Intake</span>
                     </span>
-                    <h1 class="text-xl sm:text-2xl font-extrabold" data-i18n="heroTitle">আপনার পছন্দের গাড়ি ও ব্যাংক লোন সাপোর্ট</h1>
-                    <p class="text-xs sm:text-sm text-slate-200 max-w-2xl" data-i18n="heroSub">
-                        এখানে জমা দেওয়া তথ্য অন্য কোনো কাস্টমার, শোরুম বা ব্যাংকার দেখতে পারবে না। সব রিকোয়েস্ট সরাসরি যাচাই ও সাপোর্টের জন্য আমাদের কাছে আসে।
+                    <span class="text-xs text-slate-300" data-i18n="freeConsultTag">Free Consultancy &bull; No Fixed Charge</span>
+                </div>
+
+                <div class="space-y-2.5 text-sm sm:text-[15px] leading-relaxed text-slate-100">
+                    <p class="font-semibold text-white" data-i18n="mottoLine1">
+                        গাড়ি কেনার পরিকল্পনা করছেন, কিন্তু ২০টা শোরুম ঘোরার সময় বা ব্যাংক লোন প্রসেসিংয়ের ঝামেলা নিয়ে চিন্তায় আছেন? 🚗✨
+                    </p>
+                    <p data-i18n="mottoLine2">
+                        আপনার হয়ে ২০ শোরুমের সেরা গাড়ি এক জায়গায় দেখা, অ্যাক্সিডেন্ট হিস্ট্রি চেক, প্রাইস বার্গেইনিং থেকে শুরু করে কম সুদে ব্যাংক লোন পাস ও ডেলিভারি পর্যন্ত পুরো কাজে আমরা দিচ্ছি সম্পূর্ণ ফ্রি কনসালটেন্সি (কোনো নির্দিষ্ট চার্জ নেই—শুধু আপনার খুশি আর রেফারেলই আমাদের প্রাপ্তি)। 🤝
+                    </p>
+                    <p class="text-slate-200" data-i18n="mottoLine3">
+                        ক্যাশ বা লোন—যেইভাবেই গাড়ি নিন, সহজ ও টেনশন-ফ্রি সমাধান পেতে আজই যোগাযোগ করুন RizRais Auto &amp; Advisory-তে।
                     </p>
                 </div>
-                <a href="https://wa.me/8801604381691" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-crimson hover:bg-red-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl shrink-0 transition">
-                    <i data-lucide="message-circle" class="w-4 h-4"></i>
-                    <span>01604381691</span>
-                </a>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <a id="mottoWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-crimson hover:bg-red-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition shadow-sm">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span data-i18n="btnMottoWa">WhatsApp: 01604381691</span>
+                    </a>
+                    <a href="https://www.facebook.com/share/1DFKX73ZnY/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-white/20 transition">
+                        <i data-lucide="facebook" class="w-4 h-4"></i>
+                        <span>Facebook Page</span>
+                    </a>
+                </div>
             </div>
 
-            <!-- 3 Tabs Only -->
+            <!-- 3 Zero-Visibility Public Tabs -->
             <div class="grid grid-cols-3 gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
                 <button id="tab-customer" type="button" onclick="switchTab('customer')" class="tab-btn-active py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
                     <i data-lucide="car" class="w-4 h-4 shrink-0"></i>
@@ -128,13 +173,11 @@
                 </button>
             </div>
 
-            <!-- 1. Customer Request Form -->
-            <form id="customerForm" onsubmit="submitCustomerRequest(event)" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                    <div>
-                        <h2 class="text-lg font-extrabold text-navy" data-i18n="custHeading">কাস্টমার গাড়ি ও লোন রিকোয়েস্ট</h2>
-                        <p class="text-xs text-slateMuted" data-i18n="custSub">এক্সিডেন্ট হিস্ট্রি যাচাই, শোরুম ভিজিট ও ব্যাংক লোন পরামর্শের জন্য ফর্মটি পূরণ করুন।</p>
-                    </div>
+            <!-- Tab 1: Customer Request Form -->
+            <form id="customerForm" onsubmit="submitCustomerRequest(event)" class="bg-white/95 rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="border-b border-slate-100 pb-3">
+                    <h1 class="text-lg sm:text-xl font-extrabold text-navy" data-i18n="custHeading">কাস্টমার রিকোয়েস্ট</h1>
+                    <p class="text-xs text-slateMuted" data-i18n="custSub">এক্সিডেন্ট হিস্ট্রি যাচাই, শোরুম ভিজিট ও ব্যাংক লোন সাপোর্টের জন্য আপনার রিকোয়ারমেন্ট জমা দিন।</p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -144,13 +187,13 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-navy mb-1" data-i18n="lblPhone">ফোন নম্বর / Phone *</label>
-                        <input id="custPhone" type="tel" required placeholder="01XXXXXXXXX" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy">
+                        <input id="custPhone" type="tel" required placeholder="01XXXXXXXXX" oninput="syncWhatsappFromPhone(true)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy">
                     </div>
                     <div>
                         <div class="flex items-center justify-between mb-1">
                             <label class="text-xs font-bold text-navy" data-i18n="lblWhatsapp">WhatsApp নম্বর *</label>
                             <label class="inline-flex items-center gap-1.5 text-[11px] text-slateMuted cursor-pointer">
-                                <input id="sameAsPhone" type="checkbox" onchange="syncWhatsappFromPhone()" class="rounded border-slate-300">
+                                <input id="sameAsPhone" type="checkbox" onchange="syncWhatsappFromPhone(false)" class="rounded border-slate-300">
                                 <span data-i18n="sameAsPhone">ফোনের মতোই</span>
                             </label>
                         </div>
@@ -196,11 +239,11 @@
                 </button>
             </form>
 
-            <!-- 2. Showroom / Vendor Entry Form -->
-            <form id="showroomForm" onsubmit="submitShowroomEntry(event)" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <!-- Tab 2: Showroom / Vendor Listing Form -->
+            <form id="showroomForm" onsubmit="submitShowroomEntry(event)" class="hidden bg-white/95 rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
                 <div class="border-b border-slate-100 pb-3">
-                    <h2 class="text-lg font-extrabold text-navy" data-i18n="showHeading">শোরুম / ভেন্ডর গাড়ি লিস্টিং আবেদন</h2>
-                    <p class="text-xs text-slateMuted" data-i18n="showSub">আপনার শোরুমের তথ্য ও গাড়ির বিবরণ গোপনীয়ভাবে অ্যাডমিন অনুমোদনের জন্য জমা হবে।</p>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-navy" data-i18n="showHeading">শোরুম লিস্টিং</h2>
+                    <p class="text-xs text-slateMuted" data-i18n="showSub">গোপনীয়তা নীতি: আপনার শোরুমের তথ্য ও গাড়ির বিবরণ অন্য কোনো কাস্টমার বা ভেন্ডর দেখতে পারবে না। শুধু অ্যাডমিন অনুমোদনের পর যাচাইকৃত তথ্য শেয়ার করা হয়।</p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -232,16 +275,16 @@
                 </button>
             </form>
 
-            <!-- 3. Banker Partner Application Form -->
-            <form id="bankerForm" onsubmit="submitBankerApplication(event)" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <!-- Tab 3: Banker Partner Application Form -->
+            <form id="bankerForm" onsubmit="submitBankerApplication(event)" class="hidden bg-white/95 rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
                 <div class="border-b border-slate-100 pb-3">
-                    <h2 class="text-lg font-extrabold text-navy" data-i18n="bankHeading">ব্যাংকার পার্টনার আবেদন</h2>
-                    <p class="text-xs text-slateMuted" data-i18n="bankSub">অটো লোন পার্টনার হিসেবে যুক্ত হতে আপনার তথ্য জমা দিন। রেট ও তালিকা শুধু অ্যাডমিন প্যানেলে সংরক্ষিত থাকে।</p>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-navy" data-i18n="bankHeading">ব্যাংকার আবেদন</h2>
+                    <p class="text-xs text-slateMuted" data-i18n="bankSub">অটো লোন পার্টনার হিসেবে যুক্ত হতে আপনার তথ্য জমা দিন। রেট ও তালিকা শুধু অ্যাডমিন ডিরেক্টরিতে সংরক্ষিত থাকে।</p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-bold text-navy mb-1" data-i18n="lblBankName">ব্যাংকের নাম *</label>
+                        <label class="block text-xs font-bold text-navy mb-1" data-i18n="lblBankName">ব্যাংকের নাম / Bank *</label>
                         <input id="bankName" type="text" required placeholder="e.g. BRAC Bank / City Bank" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy">
                     </div>
                     <div>
@@ -249,15 +292,15 @@
                         <input id="bankBranch" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-navy mb-1" data-i18n="lblBankerName">ব্যাংকারের নাম ও পদবি *</label>
-                        <input id="bankerName" type="text" required placeholder="Name, RM / Head of Auto Loan" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy">
+                        <label class="block text-xs font-bold text-navy mb-1" data-i18n="lblBankerDesignation">নাম ও পদবি / Designation *</label>
+                        <input id="bankerDesignation" type="text" required placeholder="Name, RM / Head of Auto Loan" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-navy mb-1" data-i18n="lblBankContact">ফোন / WhatsApp *</label>
+                        <label class="block text-xs font-bold text-navy mb-1" data-i18n="lblBankContact">যোগাযোগ / Contact *</label>
                         <input id="bankContact" type="tel" required placeholder="01XXXXXXXXX" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy">
                     </div>
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-bold text-navy mb-1" data-i18n="lblBankNotes">ইন্টারেস্ট রেট ও বিশেষ সুবিধা নোট</label>
+                        <label class="block text-xs font-bold text-navy mb-1" data-i18n="lblBankNotes">ইন্টারেস্ট রেট ও বিশেষ সুবিধা নোট / Notes</label>
                         <textarea id="bankNotes" rows="2" placeholder="Rate range, tenure, processing support" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy"></textarea>
                     </div>
                 </div>
@@ -267,18 +310,40 @@
                     <span data-i18n="btnSubmitBank">আবেদন জমা দিন</span>
                 </button>
             </form>
+
+            <!-- Compact Trust Note Below Form -->
+            <div class="bg-white/90 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slateMuted flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <span data-i18n="trustNote">কোনো ফিক্সড চার্জ নেই—শুধু আপনার খুশি আর রেফারেলই আমাদের প্রাপ্তি। এক্সিডেন্ট হিস্ট্রি ও ডকুমেন্ট যাচাই শেষে ডেলিভারি পর্যন্ত পাশে আছি।</span>
+                <a href="https://www.facebook.com/share/1DFKX73ZnY/" target="_blank" rel="noopener noreferrer" class="font-bold text-navy hover:text-crimson shrink-0">Facebook &rarr;</a>
+            </div>
         </section>
 
-        <!-- Hidden Admin Section (Only via #admin or Footer Lock Icon) -->
+        <!-- Hidden Admin Panel (#admin hash or footer lock icon) -->
         <section id="adminSection" class="hidden space-y-5">
-            <!-- Admin Login Card (Empty Email & Password, No Auto-Fill) -->
+            <!-- Admin Login Card (Empty Email & Password, Setup Notes Kept Inside Here) -->
             <div id="adminLoginCard" class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
                 <div class="text-center space-y-1">
-                    <div class="w-11 h-11 rounded-full bg-navy/10 text-navy flex items-center justify-center mx-auto">
-                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    <!-- Logo slot (Admin Login): primary ./logo.jpg -> ./logo.jpeg -> SVG fallback -->
+                    <div class="flex items-center justify-center mx-auto mb-1">
+                        <img
+                            id="adminLogoImg"
+                            src="./logo.jpg"
+                            data-fallback="0"
+                            alt="RizRais Auto & Advisory Admin Logo"
+                            class="brand-logo-img rounded-xl"
+                            onerror="handleLogoError(this, 'adminLogoFallback')"
+                        >
+                        <div id="adminLogoFallback" class="hidden w-11 h-11 rounded-full bg-navy/10 text-navy items-center justify-center" aria-hidden="true">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
                     </div>
                     <h2 class="text-lg font-extrabold text-navy">Admin Panel Login</h2>
-                    <p class="text-xs text-slateMuted">Firebase Auth &bull; WhatsApp: 01604381691</p>
+                    <p class="text-xs text-slateMuted">Firebase Email &amp; Password Auth &bull; WA: 01604381691</p>
+                </div>
+
+                <div id="adminSetupNote" class="bg-slate-50 border border-slate-200 text-slate-700 rounded-xl p-3 text-[11px] leading-relaxed space-y-1">
+                    <div class="font-bold text-navy">Setup &amp; Security Note:</div>
+                    <p>Configure <code class="bg-slate-200/70 px-1 rounded">firebaseConfig</code> in <code class="bg-slate-200/70 px-1 rounded">&lt;script type="module"&gt;</code> and create your admin user in Firebase Console &rarr; Authentication. Credentials are never hardcoded.</p>
                 </div>
 
                 <div id="adminLoginError" class="hidden bg-red-50 border border-red-200 text-crimson text-xs rounded-xl p-3"></div>
@@ -295,7 +360,7 @@
                     <button type="submit" class="w-full bg-navy hover:bg-slate-900 text-white font-bold py-2.5 rounded-xl text-sm transition">Sign In</button>
                 </form>
 
-                <button type="button" onclick="resetToPublic('customer')" class="w-full text-xs text-slateMuted hover:text-navy pt-1">← Back to Public Forms</button>
+                <button type="button" onclick="resetToPublic('customer')" class="w-full text-xs text-slateMuted hover:text-navy pt-1">&larr; Back to Public Forms</button>
             </div>
 
             <!-- Authenticated Admin Workspace -->
@@ -350,9 +415,9 @@
                     </div>
                 </div>
 
-                <!-- Showroom Inventory Approval -->
+                <!-- Showroom Queue -->
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-                    <h3 class="font-extrabold text-navy text-base">Showroom / Vendor Inventory</h3>
+                    <h3 class="font-extrabold text-navy text-base">Showroom Queue</h3>
                     <div id="showroomListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
                 </div>
 
@@ -361,7 +426,7 @@
                     <h3 class="font-extrabold text-navy text-base">Banker Directory</h3>
                     <form onsubmit="addBankerEntry(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2">
                         <input id="dirBank" type="text" required placeholder="Bank Name" class="rounded-xl border border-slate-300 px-3 py-2 text-xs">
-                        <input id="dirOfficer" type="text" required placeholder="Officer &amp; Title" class="rounded-xl border border-slate-300 px-3 py-2 text-xs">
+                        <input id="dirOfficer" type="text" required placeholder="Officer &amp; Designation" class="rounded-xl border border-slate-300 px-3 py-2 text-xs">
                         <input id="dirRate" type="text" required placeholder="Rate / Term" class="rounded-xl border border-slate-300 px-3 py-2 text-xs">
                         <input id="dirPhone" type="text" required placeholder="Phone" class="rounded-xl border border-slate-300 px-3 py-2 text-xs">
                         <button type="submit" class="rounded-xl bg-navy text-white text-xs font-bold py-2 px-3 hover:bg-slate-900">Add Banker</button>
@@ -375,9 +440,27 @@
     <!-- Footer with PWA Tip & Small Lock Icon -->
     <footer class="bg-white border-t border-slate-200 mt-10">
         <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slateMuted">
-            <div class="text-center sm:text-left">
-                <span class="font-bold text-navy">RizRais Auto &amp; Advisory</span> &bull;
-                <span data-i18n="pwaTip">Tip: Chrome/Safari মেনু থেকে "Add to Home Screen" চাপলে এটি অ্যাপের মতো সেভ হবে।</span>
+            <div class="flex items-center justify-center sm:justify-start gap-2.5 text-center sm:text-left">
+                <!-- Logo slot (Footer): primary ./logo.jpg -> ./logo.jpeg -> SVG fallback -->
+                <img
+                    id="footerLogoImg"
+                    src="./logo.jpg"
+                    data-fallback="0"
+                    alt="RizRais Auto & Advisory Footer Logo"
+                    class="brand-logo-sm rounded shrink-0"
+                    onerror="handleLogoError(this, 'footerLogoFallback')"
+                >
+                <div id="footerLogoFallback" class="hidden w-7 h-7 rounded-md bg-navy text-white items-center justify-center shrink-0" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="32" cy="32" r="27" stroke="#FFFFFF" stroke-width="4"/>
+                        <path d="M16 39L21 28C22 26 24 25 26 25H40C42 25 44 26 45 28L49 34L50 40H45C44 37 42 35 39 35C36 35 34 37 33 40H26C25 37 23 35 20 35C18 35 17 37 16 39Z" fill="#FFFFFF"/>
+                        <path d="M14 46C28 50 41 48 53 33L55 39L59 27L47 30L50 33C40 44 28 46 15 43L14 46Z" fill="#CC0000"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-bold text-navy">RizRais Auto &amp; Advisory</span> &bull;
+                    <span data-i18n="pwaTip">Tip: Chrome/Safari মেনু থেকে "Add to Home Screen" চাপলে এটি অ্যাপের মতো সেভ হবে।</span>
+                </div>
             </div>
             <div class="flex items-center gap-3">
                 <span id="toastMsg" class="text-emerald-700 font-semibold hidden"></span>
@@ -388,7 +471,7 @@
         </div>
     </footer>
 
-    <!-- Confirmation Modal with Direct WhatsApp Send -->
+    <!-- Confirmation Modal with Dynamic WhatsApp Send -->
     <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
             <div class="flex items-center gap-2.5 text-navy">
@@ -427,12 +510,10 @@
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // =====================================================================
-        // 1. FIREBASE CONFIGURATION (Replace with your real Firebase project keys)
-        //    - Enable Email/Password in Firebase Console -> Authentication
-        //    - Create your Admin user in Authentication -> Users
-        //    - Firestore Rules (Zero-Visibility):
-        //        allow create: if true;
-        //        allow read, update, delete: if request.auth != null;
+        // FIREBASE CONFIGURATION (Replace with your real Firebase project keys)
+        // Firestore Rules (Zero-Visibility):
+        //   allow create: if true;
+        //   allow read, update, delete: if request.auth != null;
         // =====================================================================
         const firebaseConfig = {
             apiKey: "",
@@ -443,15 +524,21 @@
             appId: ""
         };
 
-        const ADMIN_WHATSAPP = "8801604381691";
+        const WHATSAPP_NUMBER = "8801604381691";
+        const WA_BASE_URL = "https://wa.me/";
+        const FACEBOOK_URL = "https://www.facebook.com/share/1DFKX73ZnY/";
         const APP_ID = "rizrais-auto-advisory";
+
+        function buildWhatsAppUrl(message = "") {
+            const base = `${WA_BASE_URL}${WHATSAPP_NUMBER}`;
+            return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+        }
 
         let isFirebaseReady = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
         let auth = null;
         let db = null;
         let currentUser = null;
 
-        // In-memory session store (only used when Firebase is not yet configured; never exposed publicly)
         const sessionState = {
             leads: [],
             showrooms: [],
@@ -460,16 +547,18 @@
 
         const i18n = {
             bn: {
-                noticeTitle: "Demo / Local Session Mode",
-                noticeBody: "কোডের উপরের firebaseConfig অংশে আপনার আসল Firebase তথ্য বসালে লাইভ ডাটাবেস ও ইমেইল/পাসওয়ার্ড লগইন সক্রিয় হবে। অ্যাডমিন ইমেইল ও পাসওয়ার্ড কোডে লেখা থাকে না—এগুলো Firebase Console → Authentication-এ তৈরি করুন। WhatsApp লিড যাচ্ছে 01604381691-এ।",
+                brandSubtitle: "Car Sourcing & Auto Loan Support",
                 zeroVisBadge: "Zero-Visibility Intake",
-                heroTitle: "আপনার পছন্দের গাড়ি ও ব্যাংক লোন সাপোর্ট",
-                heroSub: "এখানে জমা দেওয়া তথ্য অন্য কোনো কাস্টমার, শোরুম বা ব্যাংকার দেখতে পারবে না। সব রিকোয়েস্ট সরাসরি যাচাই ও সাপোর্টের জন্য আমাদের কাছে আসে।",
+                freeConsultTag: "Free Consultancy • No Fixed Charge",
+                mottoLine1: "গাড়ি কেনার পরিকল্পনা করছেন, কিন্তু ২০টা শোরুম ঘোরার সময় বা ব্যাংক লোন প্রসেসিংয়ের ঝামেলা নিয়ে চিন্তায় আছেন? 🚗✨",
+                mottoLine2: "আপনার হয়ে ২০ শোরুমের সেরা গাড়ি এক জায়গায় দেখা, অ্যাক্সিডেন্ট হিস্ট্রি চেক, প্রাইস বার্গেইনিং থেকে শুরু করে কম সুদে ব্যাংক লোন পাস ও ডেলিভারি পর্যন্ত পুরো কাজে আমরা দিচ্ছি সম্পূর্ণ ফ্রি কনসালটেন্সি (কোনো নির্দিষ্ট চার্জ নেই—শুধু আপনার খুশি আর রেফারেলই আমাদের প্রাপ্তি)। 🤝",
+                mottoLine3: "ক্যাশ বা লোন—যেইভাবেই গাড়ি নিন, সহজ ও টেনশন-ফ্রি সমাধান পেতে আজই যোগাযোগ করুন RizRais Auto & Advisory-তে।",
+                btnMottoWa: "WhatsApp: 01604381691",
                 tabCustomer: "কাস্টমার রিকোয়েস্ট",
                 tabShowroom: "শোরুম লিস্টিং",
                 tabBanker: "ব্যাংকার আবেদন",
-                custHeading: "কাস্টমার গাড়ি ও লোন রিকোয়েস্ট",
-                custSub: "এক্সিডেন্ট হিস্ট্রি যাচাই, শোরুম ভিজিট ও ব্যাংক লোন পরামর্শের জন্য ফর্মটি পূরণ করুন।",
+                custHeading: "কাস্টমার রিকোয়েস্ট",
+                custSub: "এক্সিডেন্ট হিস্ট্রি যাচাই, শোরুম ভিজিট ও ব্যাংক লোন সাপোর্টের জন্য আপনার রিকোয়ারমেন্ট জমা দিন।",
                 lblName: "নাম / Full Name *",
                 lblPhone: "ফোন নম্বর / Phone *",
                 lblWhatsapp: "WhatsApp নম্বর *",
@@ -481,22 +570,23 @@
                 lblBudget: "বাজেট / Budget *",
                 lblLoan: "ব্যাংক লোন সাপোর্ট / Bank Loan *",
                 btnSubmitCust: "রিকোয়েস্ট জমা দিন",
-                showHeading: "শোরুম / ভেন্ডর গাড়ি লিস্টিং আবেদন",
-                showSub: "আপনার শোরুমের তথ্য ও গাড়ির বিবরণ গোপনীয়ভাবে অ্যাডমিন অনুমোদনের জন্য জমা হবে।",
+                showHeading: "শোরুম লিস্টিং",
+                showSub: "গোপনীয়তা নীতি: আপনার শোরুমের তথ্য ও গাড়ির বিবরণ অন্য কোনো কাস্টমার বা ভেন্ডর দেখতে পারবে না। শুধু অ্যাডমিন অনুমোদনের পর যাচাইকৃত তথ্য শেয়ার করা হয়।",
                 lblShowName: "শোরুম / ভেন্ডরের নাম *",
                 lblShowContact: "যোগাযোগের নম্বর *",
                 lblShowCar: "গাড়ির মডেল, সাল ও গ্রেড *",
                 lblShowPrice: "আস্কিং প্রাইস / Asking Price *",
                 lblShowNotes: "এক্সিডেন্ট হিস্ট্রি / ডকুমেন্ট নোট",
                 btnSubmitShow: "লিস্টিং জমা দিন",
-                bankHeading: "ব্যাংকার পার্টনার আবেদন",
-                bankSub: "অটো লোন পার্টনার হিসেবে যুক্ত হতে আপনার তথ্য জমা দিন। রেট ও তালিকা শুধু অ্যাডমিন প্যানেলে সংরক্ষিত থাকে।",
-                lblBankName: "ব্যাংকের নাম *",
+                bankHeading: "ব্যাংকার আবেদন",
+                bankSub: "অটো লোন পার্টনার হিসেবে যুক্ত হতে আপনার তথ্য জমা দিন। রেট ও তালিকা শুধু অ্যাডমিন ডিরেক্টরিতে সংরক্ষিত থাকে।",
+                lblBankName: "ব্যাংকের নাম / Bank *",
                 lblBankBranch: "শাখা / Branch *",
-                lblBankerName: "ব্যাংকারের নাম ও পদবি *",
-                lblBankContact: "ফোন / WhatsApp *",
-                lblBankNotes: "ইন্টারেস্ট রেট ও বিশেষ সুবিধা নোট",
+                lblBankerDesignation: "নাম ও পদবি / Designation *",
+                lblBankContact: "যোগাযোগ / Contact *",
+                lblBankNotes: "ইন্টারেস্ট রেট ও বিশেষ সুবিধা নোট / Notes",
                 btnSubmitBank: "আবেদন জমা দিন",
+                trustNote: "কোনো ফিক্সড চার্জ নেই—শুধু আপনার খুশি আর রেফারেলই আমাদের প্রাপ্তি। এক্সিডেন্ট হিস্ট্রি ও ডকুমেন্ট যাচাই শেষে ডেলিভারি পর্যন্ত পাশে আছি।",
                 pwaTip: 'Tip: Chrome/Safari মেনু থেকে "Add to Home Screen" চাপলে এটি অ্যাপের মতো সেভ হবে।',
                 modalTitle: "তথ্য গ্রহণ করা হয়েছে",
                 modalDesc: "আপনার তথ্য সংরক্ষিত হয়েছে। দ্রুত যাচাই ও সাপোর্টের জন্য নিচের বাটনে ক্লিক করে সরাসরি WhatsApp (01604381691)-এ পাঠান।",
@@ -504,15 +594,17 @@
                 btnClose: "বন্ধ করুন"
             },
             en: {
-                noticeTitle: "Demo / Local Session Mode",
-                noticeBody: "Add your real firebaseConfig at the top of the script to enable live database storage and Email/Password login. Admin credentials are never hardcoded—create them in Firebase Console → Authentication. WhatsApp leads go to 01604381691.",
+                brandSubtitle: "Car Sourcing & Auto Loan Support",
                 zeroVisBadge: "Zero-Visibility Intake",
-                heroTitle: "Car Sourcing & Auto Loan Advisory",
-                heroSub: "Submissions are write-only: customers, showrooms, and bankers cannot view each other's data. Everything is reviewed privately by Admin.",
+                freeConsultTag: "Free Consultancy • No Fixed Charge",
+                mottoLine1: "Planning to buy a car, but worried about visiting 20 showrooms or bank loan processing? 🚗✨",
+                mottoLine2: "From comparing top cars across 20 showrooms in one place, accident history checks, and price negotiation to low-rate bank loan approval and delivery—we offer free consultancy (no fixed charge; your satisfaction and referrals are our reward). 🤝",
+                mottoLine3: "Cash or loan—get a stress-free car buying experience with RizRais Auto & Advisory.",
+                btnMottoWa: "WhatsApp: 01604381691",
                 tabCustomer: "Customer Request",
                 tabShowroom: "Showroom Entry",
                 tabBanker: "Banker Partner",
-                custHeading: "Customer Car & Loan Request",
+                custHeading: "Customer Request",
                 custSub: "Submit your requirements for accident-history verification, showroom visits, and bank loan advisory.",
                 lblName: "Full Name *",
                 lblPhone: "Phone Number *",
@@ -525,8 +617,8 @@
                 lblBudget: "Budget *",
                 lblLoan: "Bank Loan Support *",
                 btnSubmitCust: "Submit Request",
-                showHeading: "Showroom / Vendor Vehicle Intake",
-                showSub: "Submitted confidentially for Admin approval before sharing with buyers.",
+                showHeading: "Showroom Listing",
+                showSub: "Privacy policy: showroom contact details and submissions are write-only and hidden from other visitors until Admin approval.",
                 lblShowName: "Showroom / Vendor Name *",
                 lblShowContact: "Contact Number *",
                 lblShowCar: "Model, Year & Grade *",
@@ -534,16 +626,17 @@
                 lblShowNotes: "History / Document Notes",
                 btnSubmitShow: "Submit Listing",
                 bankHeading: "Banker Partner Application",
-                bankSub: "Apply as an auto loan partner. Rates and directory entries remain inside Admin.",
+                bankSub: "Apply as an auto loan partner. Rates and directory entries remain strictly inside Admin.",
                 lblBankName: "Bank Name *",
                 lblBankBranch: "Branch *",
-                lblBankerName: "Officer Name & Designation *",
-                lblBankContact: "Phone / WhatsApp *",
+                lblBankerDesignation: "Name & Designation *",
+                lblBankContact: "Contact Number *",
                 lblBankNotes: "Interest Rate & Benefits Notes",
                 btnSubmitBank: "Submit Application",
+                trustNote: "No fixed charge—your satisfaction and referrals are our reward. Full support from history checks to delivery.",
                 pwaTip: 'Tip: Tap "Add to Home Screen" in Chrome/Safari to install this PWA.',
                 modalTitle: "Request Received",
-                modalDesc: "Your entry is recorded. Tap below to send it directly to RizRais WhatsApp (01604381691).",
+                modalDesc: "Your submission is recorded. Tap below to send it directly to RizRais WhatsApp (01604381691).",
                 btnSendWa: "Send to WhatsApp",
                 btnClose: "Close"
             }
@@ -554,7 +647,8 @@
                 const app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
-                document.getElementById("firebaseNotice").classList.add("hidden");
+                const setupNote = document.getElementById("adminSetupNote");
+                if (setupNote) setupNote.classList.add("hidden");
 
                 onAuthStateChanged(auth, (user) => {
                     currentUser = user;
@@ -568,11 +662,17 @@
                 isFirebaseReady = false;
             }
         }
-
-        window.handleLogoError = function () {
-            const img = document.getElementById("brandLogoImg");
-            const fallback = document.getElementById("brandLogoFallback");
-            if (img) img.classList.add("hidden");
+        // Fallback chain: ./logo.jpg -> ./logo.jpeg -> crisp inline SVG emblem (no loop)
+        window.handleLogoError = function (img, fallbackId) {
+            const stage = img.getAttribute("data-fallback") || "0";
+            if (stage === "0") {
+                img.setAttribute("data-fallback", "1");
+                img.src = "./logo.jpeg";
+                return;
+            }
+            img.setAttribute("data-fallback", "done");
+            img.classList.add("hidden");
+            const fallback = document.getElementById(fallbackId);
             if (fallback) {
                 fallback.classList.remove("hidden");
                 fallback.classList.add("flex");
@@ -607,16 +707,19 @@
             });
         };
 
-        window.syncWhatsappFromPhone = function () {
+        window.syncWhatsappFromPhone = function (fromTyping = false) {
             const checked = document.getElementById("sameAsPhone").checked;
-            if (checked) {
-                document.getElementById("custWhatsapp").value = document.getElementById("custPhone").value;
+            if (!checked) return;
+            const phoneVal = document.getElementById("custPhone").value;
+            const waInput = document.getElementById("custWhatsapp");
+            if (!fromTyping || waInput.value === "" || waInput.value === waInput.dataset.lastSynced) {
+                waInput.value = phoneVal;
+                waInput.dataset.lastSynced = phoneVal;
             }
         };
 
         function openWhatsAppModal(message) {
-            const url = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(message)}`;
-            document.getElementById("modalWhatsappBtn").href = url;
+            document.getElementById("modalWhatsappBtn").href = buildWhatsAppUrl(message);
             document.getElementById("confirmModal").classList.remove("hidden");
         }
 
@@ -700,7 +803,7 @@
             const payload = {
                 bank: document.getElementById("bankName").value.trim(),
                 branch: document.getElementById("bankBranch").value.trim(),
-                officer: document.getElementById("bankerName").value.trim(),
+                officer: document.getElementById("bankerDesignation").value.trim(),
                 phone: document.getElementById("bankContact").value.trim(),
                 rate: document.getElementById("bankNotes").value.trim() || "Pending Review"
             };
@@ -710,14 +813,14 @@
             const waMsg = [
                 "*RizRais Auto & Advisory — Banker Partner Application*",
                 `Bank: ${payload.bank} (${payload.branch})`,
-                `Officer: ${payload.officer}`,
-                `Phone: ${payload.phone}`,
+                `Officer & Designation: ${payload.officer}`,
+                `Contact: ${payload.phone}`,
                 `Notes: ${payload.rate}`
             ].join("\n");
             openWhatsAppModal(waMsg);
         };
 
-        // Hidden Admin Gate (#admin or lock icon)
+        // Hidden Admin Gate (#admin or footer lock icon)
         window.openAdminGate = function () {
             window.location.hash = "#admin";
             document.getElementById("publicSection").classList.add("hidden");
@@ -748,7 +851,7 @@
             const password = document.getElementById("adminPassword").value;
 
             if (!isFirebaseReady || !auth) {
-                errEl.textContent = "Demo / Local Session Mode: Firebase কনফিগার করা হয়নি। লাইভ লগইনের জন্য firebaseConfig বসিয়ে Firebase Console-এ ইমেইল ও পাসওয়ার্ড তৈরি করুন।";
+                errEl.textContent = "Firebase is not configured yet. Add firebaseConfig in <script type=\"module\"> and create your user in Firebase Console -> Authentication.";
                 errEl.classList.remove("hidden");
                 return;
             }
@@ -810,7 +913,7 @@
             renderAdminTables();
         };
 
-        // Strips showroom contact details so buyer messages stay branded under RizRais
+        // Strips showroom contact info so client messages stay strictly under RizRais
         window.copyShowroomForWhatsApp = function (id) {
             const item = sessionState.showrooms.find((x) => x.id === id);
             if (!item) return;
@@ -819,7 +922,8 @@
                 `Vehicle: ${item.car}`,
                 `Price: ${item.price}`,
                 `Notes: ${item.notes || "Accident history checked"}`,
-                `Contact: 01604381691`
+                `WhatsApp: 01604381691`,
+                `Facebook: ${FACEBOOK_URL}`
             ].join("\n");
             const ta = document.createElement("textarea");
             ta.value = text;
@@ -870,7 +974,7 @@
                         </select>
                     </td>
                     <td class="py-2.5">
-                        <a href="https://wa.me/${(l.whatsapp || l.phone || "").replace(/\D/g, "")}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-700 hover:underline">WhatsApp</a>
+                        <a href="${WA_BASE_URL}${(l.whatsapp || l.phone || "").replace(/\D/g, "")}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-700 hover:underline">WhatsApp</a>
                     </td>
                 </tr>
             `).join("") : `<tr><td colspan="5" class="py-4 text-center text-slateMuted text-xs">No leads in current session.</td></tr>`;
@@ -920,6 +1024,8 @@
 
         window.addEventListener("DOMContentLoaded", () => {
             lucide.createIcons();
+            const mottoWa = document.getElementById("mottoWhatsappBtn");
+            if (mottoWa) mottoWa.href = buildWhatsAppUrl();
             if (window.location.hash === "#admin") {
                 openAdminGate();
             }
