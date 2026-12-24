@@ -93,7 +93,7 @@
             <a href="#top" onclick="resetToPublic('customer'); return false;" class="flex items-center gap-3 min-w-0">
                 <img
                     id="brandLogoImg"
-                    src="./logo.jpg"
+                    src="./logo.jpeg"
                     data-fallback="0"
                     alt="RizRais Auto & Advisory Logo"
                     class="brand-logo-img rounded-lg shrink-0"
@@ -323,11 +323,11 @@
             <!-- Admin Login Card (Empty Email & Password, Setup Notes Kept Inside Here) -->
             <div id="adminLoginCard" class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
                 <div class="text-center space-y-1">
-                    <!-- Logo slot (Admin Login): primary ./logo.jpg -> ./logo.jpeg -> SVG fallback -->
+                    <!-- Logo slot (Admin Login): primary ./logo.jpeg -> ./logo.jpeg -> SVG fallback -->
                     <div class="flex items-center justify-center mx-auto mb-1">
                         <img
                             id="adminLogoImg"
-                            src="./logo.jpg"
+                            src="./logo.jpeg"
                             data-fallback="0"
                             alt="RizRais Auto & Advisory Admin Logo"
                             class="brand-logo-img rounded-xl"
@@ -441,10 +441,10 @@
     <footer class="bg-white border-t border-slate-200 mt-10">
         <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slateMuted">
             <div class="flex items-center justify-center sm:justify-start gap-2.5 text-center sm:text-left">
-                <!-- Logo slot (Footer): primary ./logo.jpg -> ./logo.jpeg -> SVG fallback -->
+                <!-- Logo slot (Footer): primary ./logo.jpeg -> ./logo.jpeg -> SVG fallback -->
                 <img
                     id="footerLogoImg"
-                    src="./logo.jpg"
+                    src="./logo.jpeg"
                     data-fallback="0"
                     alt="RizRais Auto & Advisory Footer Logo"
                     class="brand-logo-sm rounded shrink-0"
@@ -662,7 +662,7 @@
                 isFirebaseReady = false;
             }
         }
-        // Fallback chain: ./logo.jpg -> ./logo.jpeg -> crisp inline SVG emblem (no loop)
+        // Fallback chain: ./logo.jpeg -> ./logo.jpeg -> crisp inline SVG emblem (no loop)
         window.handleLogoError = function (img, fallbackId) {
             const stage = img.getAttribute("data-fallback") || "0";
             if (stage === "0") {
